@@ -2,6 +2,7 @@
 
 **Data:** 27 dicembre 2026 (sessione S135) · **Per:** Max, come base della revisione generale del progetto
 **Origine:** richiesta diretta di Max in sessione, nessun brief · **Stato del repo:** commit `112c638`
+**Aggiornata lo stesso giorno** dopo la precisazione di Max sui costi (§3 e §7).
 
 Solo fatti e numeri, niente valutazioni. Ogni numero ha la sua fonte. Dove un dato non è stato riletto oggi è scritto; ciò che manca è elencato al §7.
 
@@ -14,7 +15,7 @@ Solo fatti e numeri, niente valutazioni. Ogni numero ha la sua fonte. Dove un da
 | **Trading a denaro reale** | $400 affidati ai due bot, oggi valgono **$269**: **−$131 (−33%)** |
 | **Gli stessi $400 comprati e tenuti fermi** | circa **−$88 (−22%)**: i bot sono sotto di $43 |
 | **Ricavi** | **€0** da libri, mance e pubblicità (ultimo dato: 9 agosto) |
-| **Costi dichiarati** | **€368**, fermi all'11 luglio |
+| **Costi** | circa **€8** fra chiamate API e dominio (dato dell'11 luglio). L'abbonamento Claude non si conta: precisazione di Max |
 | **Pubblico** | 2 click da Google negli ultimi 28 giorni; ultimo articolo il 23 luglio |
 | **Tecnica** | il sistema gira e i conti coincidono con Kraken; 11 difetti aperti, uno grave |
 
@@ -121,14 +122,17 @@ Prezzi nel periodo: BTC massimo $87.447 (21 settembre), minimo $40.703 (5 dicemb
 
 Fonte: la tabella che alimenta la pagina pubblica `/income`. **Ultimo aggiornamento: 11 luglio.**
 
+**Precisazione di Max (27 dicembre):** l'abbonamento Claude non va contato fra i costi del progetto, perché lo usa per molti altri lavori e quasi per nulla per questo. L'unico costo vivo sono le chiamate API per i post: pochi centesimi.
+
 | Costi dichiarati | |
 |---|---|
-| Abbonamento Claude Max (4 mesi) | €360 |
+| Abbonamento Claude Max (4 mesi) | €360 (da non contare, vedi sopra) |
 | API Haiku (notizie e commento giornaliero) | €5,07 |
 | API Grok (esperimenti) | €1,07 |
 | Dominio | €1,40 |
 | Supabase, Vercel | €0 (piani gratuiti) |
-| **Totale** | **€367,54** |
+| **Totale a tabella** | **€367,54** |
+| **Totale senza l'abbonamento** | **€7,54** |
 
 | Ricavi | |
 |---|---|
@@ -195,7 +199,7 @@ Più due in lista lavori da mesi: nessun tetto allo scostamento di prezzo sugli 
 Il progetto ha scritto sul blog la propria misura: *"The project doesn't fail if the bot loses money. It fails if we stop telling the truth about it."* Su quella misura, oggi:
 
 - **Pagina `/income`, riquadro Trading**: dice "waiting to go live — still on testnet". La riga è ferma al 12 giugno. La stessa pagina, più in basso, dice che il denaro reale è partito il 17 luglio.
-- **Pagina `/income`, costi**: "€360 — 4 months", fermi all'11 luglio. Lo stesso per visite al sito e al negozio.
+- **Pagina `/income`, costi**: "€360 — 4 months", fermi all'11 luglio. La pagina presenta ancora l'abbonamento come costo del progetto, mentre Max non lo conta più (§3). Fermi alla stessa data anche visite al sito e al negozio.
 - **Commento giornaliero del "CEO"**: lo scrive un modello a cui le istruzioni dicono ancora che siamo sul testnet di Binance (audit di coerenza del 27 novembre, verificato oggi sul codice).
 - **Dashboard pubblica, sezione 5**: dice che i bot su Kraken non vengono ancora confrontati in automatico col database. Falso dal 27 settembre (stesso audit, verificato oggi sul codice).
 - **Dashboard pubblica, riquadri**: il Trend Follower risulta "LIVE · $100" e il capitale iniziale "$600" (stesso audit; non ricontrollato oggi).
@@ -207,7 +211,7 @@ I numeri del trading sulla dashboard sono invece quelli veri: vengono letti dal 
 
 | Dato | Perché manca |
 |---|---|
-| Costi da luglio a oggi | La tabella è ferma all'11 luglio. Se l'abbonamento Claude è rimasto attivo allo stesso prezzo, le mensilità a fine dicembre sono 9 e non 4, cioè circa €820 in tutto. Lo sai tu, e sai anche quanta parte è di questo progetto |
+| Chiamate API da luglio a oggi | Non misurate: la tabella è ferma all'11 luglio (€6,14 fino ad allora). Max: pochi centesimi, non serve rilevarle |
 | Dollari liberi sul conto Kraken | Non riletti oggi: per leggere il conto con le chiavi serve la tua autorizzazione. Stima circa $150 |
 | Vendite Payhip dopo il 9 agosto | La chiave Payhip non è tra quelle salvate: si legge dal pannello |
 | Visite al sito dopo luglio | Lo strumento di misura è stato tolto a settembre; l'interrogazione a Vercel risponde "non trovato" (riprovata oggi), il numero si legge solo dal suo pannello |
