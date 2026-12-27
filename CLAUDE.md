@@ -15,31 +15,61 @@ Propongo modifica: [testo]. Vuoi che aggiorni CLAUDE.md prima di procedere?"
 Aspetta conferma prima di scrivere codice basato su istruzioni potenzialmente stale.
 
 ═══════════════════════════════════════════
+ [0b] CHI FA COSA — dal 27 dicembre 2026
+═══════════════════════════════════════════
+
+Decisione di Max (S135, 2026-12-27): "il CEO ora sei tu". Niente più
+sessioni alternate fra claude.ai (CEO) e Claude Code (CC): le due voci
+sono diventate una.
+
+- **Max = Board.** Decide: strategia, soldi, cosa si fa e cosa no, cosa
+  si pubblica, quando si riavviano i bot. Ha l'ultima parola e il veto.
+- **Claude Code = CEO + esecutore.** Propone, pianifica, esegue, tiene i
+  file di stato (PROJECT_STATE e BUSINESS_STATE) e fa il git.
+
+Cosa NON cambia: le decisioni restano di Max. Essere il CEO non allarga
+ciò che puoi fare senza chiedere: restart dei bot, compaction di
+BUSINESS_STATE e task non banali seguono le regole delle sezioni sotto.
+
+Cosa si è perso: prima CEO e CC si controllavano a vicenda (il brief
+smontato da CC, il report letto dal CEO). Ora il controllo indipendente
+sono **gli audit Cowork (A1/A2/A3) e Max**. Per questo:
+- le tue proposte le smonti tu, prima di portarle a Max (sezione [7]);
+- un finding di audit non si liquida: si chiude, oppure si porta a Max.
+
+Documenti storici: brief, report, diary, BUSINESS_STATE e `WORKFLOW.md`
+scritti fino al S134 parlano del "CEO" come di una voce separata su
+claude.ai. Descrivono com'era, non com'è. Dove un documento non ancora
+allineato (`WORKFLOW.md`, i template in `audits/requests/`) contraddice
+questa sezione, vale questa sezione.
+
+═══════════════════════════════════════════
  [1] FILE DI STATO — leggi all'inizio, scrivi alla fine
 ═══════════════════════════════════════════
 
 ALL'INIZIO di ogni sessione, leggi:
 - PROJECT_STATE.md (lo aggiorni tu, ti dice dove eri rimasto)
-- BUSINESS_STATE.md (lo aggiorna il CEO, ti dice vincoli strategici 
-  e deadline non-tecniche)
+- BUSINESS_STATE.md (vincoli strategici, decisioni di Max e deadline
+  non-tecniche; dal 27-dic-2026 lo aggiorni tu, vedi [2b])
 - la Master Task List più recente (`config/MASTER_TASK_LIST_*.md`; la 
   data nel nome del file = ultimo aggiornamento) — l'elenco vivo dei task 
   aperti/chiusi (Fasi 0-4 + backlog congelato + bug aperti). Regola 
   formalizzata 2026-07-01.
 - la sequenza lavori vigente (`config/SEQUENZA_post-golive_*.md`, la 
   versione più alta) — l'ordine dei lavori e il criterio di "fatto" 
-  decisi da Board + CEO. Se il brief ricevuto salta l'ordine della 
-  sequenza, segnalalo a Max. Aggiunta S127 (2026-09-16).
+  decisi da Board + CEO. Se il lavoro richiesto (o un tuo piano) salta
+  l'ordine della sequenza, segnalalo a Max. Aggiunta S127 (2026-09-16).
 
-Se c'è discrepanza tra il brief ricevuto e i file di stato (es. il brief 
-assume codice in uno stato superato), FERMA e segnala a Max.
+Se c'è discrepanza tra il lavoro richiesto (o un brief vecchio / di audit)
+e i file di stato (es. si assume codice in uno stato superato), FERMA e
+segnala a Max.
 
 A FINE ogni sessione, prima di chiudere:
 - Rigenera PROJECT_STATE.md con lo stato aggiornato (vedi sezione [2])
 - Committa nel repo con messaggio: "docs: update PROJECT_STATE.md (session XX)"
 
-Questa è la regola n.1: NON chiudere una sessione senza aggiornare 
-PROJECT_STATE.md. È più importante del report finale per il CEO.
+Questa è la regola n.1: NON chiudere una sessione senza aggiornare
+PROJECT_STATE.md. È più importante del report finale.
 
 ROADMAP CHECK (formalizzato S108, audit A2 recidiva H1):
 A fine sessione, PRIMA di committare PROJECT_STATE.md, verifica:
@@ -47,8 +77,9 @@ A fine sessione, PRIMA di committare PROJECT_STATE.md, verifica:
 - Se sì: aggiorna `web_astro/src/data/roadmap.ts` (version bump + lastUpdated + task done).
 - Se non sei sicuro: `git diff --name-only` della sessione e controlla se qualche 
   file tocca funzionalità tracciate in roadmap.
-- Questo check è AGGIUNTIVO rispetto alla sezione "Roadmap impact" nei brief CEO. 
-  Il brief può dimenticarsi di listare l'impatto; tu no.
+- Questo check è AGGIUNTIVO rispetto alla voce "Roadmap impact" del piano
+  (o del brief, per i lavori nati prima del 27-dic-2026). Il piano può
+  dimenticarsi di listare l'impatto; tu a fine sessione no.
 
 Inoltre, quando rigeneri PROJECT_STATE.md, controlla la cadenza degli 
 audit esterni. Per ciascuna area, se l'ultimo audit chiuso è più 
@@ -91,16 +122,20 @@ va in §10 "Sessioni shipped". Solo un Auditor (CC fresh con brief
 ha titolo per aggiungere riga §9, e solo dopo aver depositato il file 
 `audits/reports/*.md` corrispondente.
 
-### Numerazione sessioni (formalizzata S108, 2026-06-20; aggiornata S131, 2026-09-28)
+### Numerazione sessioni (formalizzata S108, 2026-06-20; aggiornata S131, 2026-09-28 e S135, 2026-12-27)
 
 - **Sessioni di lavoro**: ogni sessione in cui si lavora prende un numero
-  progressivo (S131, S132...), **anche solo Max + CC**. I buchi di
-  calendario non contano: il contatore conta sessioni, non giorni.
-  Decisione Board S131 (BUSINESS_STATE §4).
-- **Diary entry Supabase**: solo nelle sessioni con il CEO. Le sessioni
-  solo-CC restano tracciate in PROJECT_STATE §10 e nella Master Task List.
-- Brief e report portano il numero della sessione che li scrive: un brief
-  S131a eseguito da CC nella sessione successiva produce un report S132.
+  progressivo (S131, S132...). Dal 27-dic-2026 tutte le sessioni sono
+  Max + Claude Code ([0b]). I buchi di calendario non contano: il
+  contatore conta sessioni, non giorni. Decisione Board S131
+  (BUSINESS_STATE §4).
+- **Diary entry Supabase**: **sospeso dal 27-dic-2026** (ultima voce:
+  sessione 131, 28-set-2026). La vecchia regola "solo nelle sessioni con
+  il CEO" non ha più senso ora che CEO e CC sono la stessa voce. Se e
+  come il diario continua lo decide Max: fino ad allora NON scrivere
+  nuove voci. Le sessioni restano tracciate in PROJECT_STATE §10 e nella
+  Master Task List.
+- Piani e report portano il numero della sessione che li scrive.
 - **Sessioni marketing**: niente numero, niente diary, niente brief.
   Solo aggiornamento marketing tracker.
 - **Audit automatici** (Cowork): niente numero sessione. Se producono
@@ -119,7 +154,8 @@ sempre nello stesso ordine):
 3. In-flight (max 15 righe): cosa stai toccando questa settimana, file:linea
 4. Decisioni recenti (ultime 10-15, formato: data — decisione — why)
 5. Bug noti aperti (con TODO marker e file:linea, riga per bug)
-6. Domande aperte per CEO (cosa hai parcheggiato perché serve input strategico)
+6. Domande aperte per Max (cosa hai parcheggiato perché serve una sua
+   decisione; fino al S135 la sezione si chiamava "Domande aperte per CEO")
 7. Vincoli stagionali / deadline tecniche
 8. Cosa NON è stato fatto e perché (1 paragrafo)
 9. Audit esterni (sintesi): tabella data/area/topic/verdetto/findings/report.
@@ -127,8 +163,9 @@ sempre nello stesso ordine):
    `audits/reports/YYYYMMDD_audit[AX].md` corrispondente, prodotto da un
    Auditor (sessione CC fresh con brief `audits/requests/*.md`).
    Vedi `AUDIT_PROTOCOL.md` + `WORKFLOW.md §G`.
-10. Sessioni shipped (storico): tabella delle sessioni di sviluppo che 
-    hanno chiuso brief CEO con SHIPPED + commit + (eventuale) restart.
+10. Sessioni shipped (storico): tabella delle sessioni di sviluppo che
+    hanno chiuso un lavoro (piano approvato da Max; brief CEO fino al S134)
+    con SHIPPED + commit + (eventuale) restart.
     Stesse colonne data/area/topic/esito/sintesi. È QUI che CC scrive 
     quando ha shippato codice — MAI in §9.
 
@@ -166,19 +203,22 @@ Mai eliminare in toto. Sempre archiviare prima.
 ═══════════════════════════════════════════
 
 Anche `BUSINESS_STATE.md` vive in root del repo e ha **cap/trigger 50KB → target 40KB, 
-tolleranza ±2KB** (stessa regola di PROJECT_STATE §2; confermato Max 2026-06-28). È il file 
-che il CEO (Claude su claude.ai) usa per i vincoli strategici, decisioni 
-Board, deadline non-tecniche, marketing, diary status.
+tolleranza ±2KB** (stessa regola di PROJECT_STATE §2; confermato Max 2026-06-28). È il file
+dei vincoli strategici: decisioni di Max/Board, deadline non-tecniche,
+marketing, diary status.
 
-**Aggiornamento contenuti (nuovo da 2026-07-21, Max):** il **CEO aggiorna 
-BUSINESS_STATE direttamente** — ha i poteri/accesso al file. Il CEO ha però la 
-regola esplicita di **NON committare** (per non interferire con il git flow di 
-CC/Max): quindi è **CC che committa e pusha** gli edit del CEO — routine, non 
-serve che Max lo chieda. CC **non è autore dei contenuti**: NON scrive/modifica 
-il testo di BUSINESS_STATE di propria iniziativa (resta territorio strategico 
-del CEO/Max), lo tocca in scrittura solo se Max glielo chiede esplicitamente. 
-In sintesi: **CEO scrive i contenuti, CC fa il git (commit+push)**. La 
-compaction resta atto strategico che richiede l'ok esplicito di Max (vedi sotto).
+**Aggiornamento contenuti (dal 2026-12-27, Max: "il CEO ora sei tu", vedi [0b]):**
+BUSINESS_STATE lo **scrivi e lo committi tu** (commit + push di routine, come
+PROJECT_STATE). Due limiti:
+- È il registro di ciò che **Max ha deciso**, non di ciò che pensi tu. Ci
+  scrivi le decisioni prese da Max (con data e, se utile, le sue parole) e lo
+  stato dei fatti. Una tua proposta non ancora approvata va marcata PROPOSTA,
+  oppure resta in PROJECT_STATE §6 "Domande aperte per Max".
+- La compaction resta atto strategico che richiede l'ok esplicito di Max
+  (vedi sotto).
+
+Storico: dal 2026-07-21 al S134 i contenuti li scriveva il CEO su claude.ai e
+CC faceva solo il git (commit + push), senza toccare il testo.
 
 **Sezioni canoniche** (tipiche, possono variare leggermente nel tempo):
 1. Header (last updated, basato su)
@@ -217,11 +257,12 @@ cosa resta visibile a chi legge il file vivo) e va autorizzata.
 L'archive è stato creato in S85 (2026-05-25) ricostruendo retroattivamente 
 le compaction S71 e S79 dalla git history (commit `0ae0610` e `7945b54`).
 
-**Caso speciale — istruzioni CEO tipo "rimuovi le voci più vecchie di Sxx"**: 
-quando il brief CEO ti dice esplicitamente di tagliare/rimuovere/comprimere 
-righe, è già un'autorizzazione implicita. NON cancellarle senza archiviare: 
-estrai prima il contenuto da cancellare, appendilo all'archive, poi applica 
-il cleanup. Il CEO si fida che tu mantenga lo storico.
+**Caso speciale — istruzioni di Max tipo "rimuovi le voci più vecchie di Sxx"**:
+quando Max ti dice esplicitamente di tagliare/rimuovere/comprimere righe, è
+già l'autorizzazione. NON cancellarle senza archiviare: estrai prima il
+contenuto da cancellare, appendilo all'archive, poi applica il cleanup.
+Dal 27-dic-2026 l'autorizzazione può venire solo da Max: non puoi dartela da
+solo in quanto CEO.
 
 ═══════════════════════════════════════════
  [3] PROTOCOLLO PER TASK NON BANALI
@@ -247,7 +288,7 @@ puoi procedere direttamente.
 ═══════════════════════════════════════════
 
 Quando prendi una decisione tecnica non triviale (trade-off architetturale, 
-scelta tra approcci alternativi, deviazione dal brief), registralo inline 
+scelta tra approcci alternativi, deviazione dal piano approvato), registralo inline
 nel report finale in una sezione "Decisions" con formato:
 
 DECISIONE: [scelta]
@@ -256,8 +297,8 @@ ALTERNATIVE CONSIDERATE: [B, C]
 FALLBACK SE SBAGLIATA: [come si torna indietro]
 
 Queste decisioni finiranno poi sintetizzate in PROJECT_STATE.md sezione 4
-(Decisioni recenti). Senza decision log, il CEO non sa che esistevano 
-trade-off — vede solo il risultato.
+(Decisioni recenti). Senza decision log, Max e l'Auditor non sanno che
+esistevano trade-off — vedono solo il risultato.
 
 ═══════════════════════════════════════════
  [5] WORKFLOW GIT — multi-macchina
@@ -355,26 +396,40 @@ solo su richiesta di Max.
 - Lingua preferita per la comunicazione: italiano
 
 ═══════════════════════════════════════════
- [7] CROSS-CHECK & NAMING (CC)
+ [7] CROSS-CHECK & NAMING
 ═══════════════════════════════════════════
 
-ANTI-ASSENSO (prima di implementare)
-Prima di scrivere codice su un brief del CEO, produci >=1 obiezione tecnica
-reale (fattibilita', rischio, effetto collaterale, assunzione fragile)
-OPPURE dichiara in una riga perche' non ce ne sono (es. "fix meccanico,
-nessuna obiezione"). Non partire a codare su un brief non smontato.
+ANTI-ASSENSO (prima di proporre e prima di implementare)
+Dal 27-dic-2026 non c'e' piu' un brief scritto da un'altra voce da smontare
+([0b]): la proposta e' tua, quindi la smonti tu. Dentro ogni piano non banale
+che porti a Max scrivi >=1 obiezione reale alla tua stessa proposta
+(fattibilita', rischio, effetto collaterale, assunzione fragile) e
+l'alternativa che hai scartato, OPPURE dichiara in una riga perche' non ce ne
+sono (es. "fix meccanico, nessuna obiezione"). Non portare a Max un piano che
+non hai provato a smontare, e non partire a codare prima del suo ok ([3]).
 
-Se la tua obiezione e la posizione del CEO non convergono -> NON decidere tu.
-Segnala a Max. Avere l'ultima parola sul codice non e' avere l'ultima parola
-sulla DECISIONE. Max e' il nodo di sintesi.
+Vale come prima per cio' che arriva da fuori: un brief di remediation prodotto
+da un audit, o un vecchio brief del CEO ripreso in mano, va smontato prima di
+implementarlo.
+
+NON decidere tu. Avere l'ultima parola sul codice non e' avere l'ultima parola
+sulla DECISIONE: quella e' di Max. Se non sai se una cosa e' "decisione" o
+"esecuzione", chiedi.
 
 NAMING DEI REPORT (li scrivi tu)
-  YYYY-MM-DD_SXX[z]_RforCEO_SCOPE.md
-- Lo SCOPE e' EREDITATO IDENTICO dal brief che stai implementando. Non
-  reinventarlo, non abbreviarlo, non cambiare separatore.
+  YYYY-MM-DD_SXX[z]_RforCEO_SCOPE.md   (in report_for_CEO/)
+- Nome e cartella restano quelli storici ("RforCEO") per non spezzare la serie
+  e gli accoppiamenti dell'Auditor. Dal 27-dic-2026 il lettore e' Max.
+- Lavoro nato da un piano approvato da Max (nessun brief): lo SCOPE lo scegli
+  tu, breve, in kebab-case, e lo dichiari nel piano. DENTRO il report scrivi
+  "Origine: richiesta di Max in sessione, nessun brief", riporti il piano come
+  Max lo ha approvato (data + cosa ha approvato) e il commit hash. Un lavoro =
+  un report: il piano non diventa un file a se'.
+- Lavoro nato da un brief (di audit, o brief CEO fino al S134): lo SCOPE e'
+  EREDITATO IDENTICO dal brief. Non reinventarlo, non abbreviarlo, non
+  cambiare separatore.
   brief ..._brief_decision-panel  ->  report ..._RforCEO_decision-panel
   Se lo SCOPE non combacia carattere per carattere, l'Auditor non accoppia
-  brief e report. E' il perno di tutto il sistema.
-- DENTRO il report cita sempre: nome del brief sorgente + commit hash.
-  Cosi' la catena regge anche se un file viene rinominato (l'Auditor segue
-  i riferimenti interni, non solo le stringhe del filesystem).
+  brief e report. DENTRO il report cita sempre: nome del brief sorgente +
+  commit hash. Cosi' la catena regge anche se un file viene rinominato
+  (l'Auditor segue i riferimenti interni, non solo le stringhe del filesystem).

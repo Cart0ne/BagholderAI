@@ -143,6 +143,22 @@ MANDATO: trova le incoerenze tra
 Un report senza brief accoppiabile, o un brief senza report, e' esso stesso
 un finding.
 
+DAL S135 (2026-12-27) — CEO E CC SONO UNA VOCE SOLA
+Decisione di Max (`CLAUDE.md` [0b]): i brief del CEO non esistono piu'. Un
+lavoro nasce da un piano che CC porta a Max in sessione e che Max approva.
+Per i lavori da S135 in poi:
+  - un report che dichiara "Origine: richiesta di Max in sessione, nessun
+    brief" e riporta il piano approvato NON e' un finding per il brief
+    mancante;
+  - il confronto (a) si fa sul piano riportato nel report e sulle decisioni
+    in PROJECT_STATE §4 / BUSINESS_STATE §4, al posto del brief;
+  - restano finding: un report S135+ che non dichiara l'origine, e un brief
+    (di audit, o precedente al S135) senza report.
+ATTENZIONE PER L'AUDITOR: da S135 piano e report hanno lo stesso autore. Il
+controllo incrociato CEO/CC non c'e' piu': l'audit e' l'unico controllo
+indipendente oltre a Max. Il punto (c), lo stato reale, va verificato con
+piu' rigore, non con meno.
+
 GRANDFATHER — pre-S88
 Gli audit Area 1 e Area 2 del 2026-05-27 (S87) hanno certificato la coerenza
 fino a S87. La convenzione di naming vale da S88 in poi. I file pre-S88 hanno
